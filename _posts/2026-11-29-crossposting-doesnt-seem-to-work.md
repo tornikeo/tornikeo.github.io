@@ -38,7 +38,7 @@ Media quality stayed strict: full original resolution, no AI text overlays, and 
 
 Our `edoku.app/ios` redirect runs through a Cloudflare Pages Function that logs a server-side `ios_redirected` event in PostHog before forwarding visitors to the App Store. Right after automation went live, raw redirects jumped from ~38/day to 150/day.
 
-Checking `user_agent` burst that bubble immediately. Roughly **80% of the spike was link-preview bots** (`facebookexternalhit/1.1`, `notebot`, `LivelapBot`, `diderot-bot`, `Googlebot-Image`, and spoofed legacy scrapers hitting Bluesky links). Every newly posted UTM URL triggered 3–15 crawler hits within seconds.
+One look at the `user_agent` field burst the bubble. Roughly **80% of the spike was link-preview bots** (`facebookexternalhit/1.1`, `notebot`, `LivelapBot`, `diderot-bot`, `Googlebot-Image`, and spoofed legacy scrapers hitting Bluesky links). Every newly posted UTM URL triggered 3–15 crawler hits within seconds.
 
 ### What actually happened once bots were filtered out
 
