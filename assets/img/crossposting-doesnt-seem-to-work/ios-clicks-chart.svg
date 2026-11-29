@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="PostHog bot-filtered 7-day iOS clicks vs automated crosspost clicks">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .border { fill: none; stroke: #e4e4e7; stroke-width: 1; }
+      .divider { stroke: #f4f4f5; stroke-width: 1; }
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #09090b; }
+      .subtitle { font: 400 12px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #71717a; }
+      .label { font: 500 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #27272a; }
+      .sublabel { font: 400 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #71717a; }
+      .val { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #18181b; }
+      .val-red { font: 700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; fill: #dc2626; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0.5" y="0.5" width="919" height="379" rx="12" />
+  <rect class="border" x="0.5" y="0.5" width="919" height="379" rx="12" />
+  <line class="divider" x1="440" y1="24" x2="440" y2="356" />
+
+  <!-- Left Panel: Crosspost UTM Hits -->
+  <text class="title" x="28" y="46">Crosspost UTM hits: bots vs. humans</text>
+  <text class="subtitle" x="28" y="65">edoku.app/ios redirects across ~150 automated posts</text>
+
+  <!-- Row 1: Raw hits (185) -->
+  <text class="label" x="28" y="114">Raw PostHog hits</text>
+  <text class="sublabel" x="28" y="130">all crosspost UTMs</text>
+  <rect x="175" y="102" width="205" height="24" rx="5" fill="#d4d4d8" />
+  <text class="val" x="388" y="119">185</text>
+
+  <!-- Row 2: Bots (178) -->
+  <text class="label" x="28" y="176">Preview bots</text>
+  <text class="sublabel" x="28" y="192">facebookexternalhit, etc.</text>
+  <rect x="175" y="164" width="197" height="24" rx="5" fill="#a1a1aa" />
+  <text class="val" x="380" y="181">178</text>
+
+  <!-- Row 3: Real human all OS (7) -->
+  <text class="label" x="28" y="238">Real humans</text>
+  <text class="sublabel" x="28" y="254">all devices</text>
+  <rect x="175" y="226" width="10" height="24" rx="4" fill="#52525b" />
+  <text class="val" x="193" y="243">7</text>
+
+  <!-- Row 4: Real human iOS (1) -->
+  <text class="label" x="28" y="300">Real iOS clicks</text>
+  <text class="sublabel" x="28" y="316">actual target users</text>
+  <rect x="175" y="288" width="4" height="24" rx="2" fill="#dc2626" />
+  <text class="val-red" x="187" y="305">1</text>
+
+  <!-- Right Panel: 7-day Real iOS Clicks by Channel -->
+  <text class="title" x="468" y="46">Real 7-day iOS clicks by channel</text>
+  <text class="subtitle" x="468" y="65">Bot-filtered PostHog data (123 total iOS clicks)</text>
+
+  <!-- Row 1: Threads (89) -->
+  <text class="label" x="468" y="110">Threads</text>
+  <text class="sublabel" x="468" y="125">@edoku.app organic</text>
+  <rect x="630" y="98" width="230" height="24" rx="5" fill="#18181b" />
+  <text class="val" x="868" y="115">89</text>
+
+  <!-- Row 2: Pinterest (18) -->
+  <text class="label" x="468" y="166">Pinterest</text>
+  <text class="sublabel" x="468" y="181">older organic pins</text>
+  <rect x="630" y="154" width="47" height="24" rx="5" fill="#52525b" />
+  <text class="val" x="685" y="171">18</text>
+
+  <!-- Row 3: Direct (11) -->
+  <text class="label" x="468" y="222">Direct / bio</text>
+  <text class="sublabel" x="468" y="237">baseline + IG bio</text>
+  <rect x="630" y="210" width="29" height="24" rx="5" fill="#71717a" />
+  <text class="val" x="667" y="227">11</text>
+
+  <!-- Row 4: Portfolio (1) -->
+  <text class="label" x="468" y="278">Creator portfolio</text>
+  <text class="sublabel" x="468" y="293">anitalakhadze.dev</text>
+  <rect x="630" y="266" width="4" height="24" rx="2" fill="#a1a1aa" />
+  <text class="val" x="642" y="283">1</text>
+
+  <!-- Row 5: All 8 crossposts (1) -->
+  <text class="label" x="468" y="334">8 crosspost bots</text>
+  <text class="sublabel" x="468" y="349">~150 automated posts</text>
+  <rect x="630" y="322" width="4" height="24" rx="2" fill="#dc2626" />
+  <text class="val-red" x="642" y="339">1</text>
+</svg>
