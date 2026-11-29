@@ -2,11 +2,11 @@
 layout: post
 title: "Crossposting doesn't seem to work"
 date: 2026-11-29 12:15:00 +0400
-description: "An experiment in automating crossposting across 8 social platforms for an iOS puzzle app—and what bot-filtered PostHog data showed instead."
+description: "I automated crossposting to 8 platforms for an iOS puzzle app. Bot-filtered PostHog data showed 7 real clicks from roughly 150 posts."
 permalink: /crossposting-doesnt-seem-to-work/
 ---
 
-[Edoku](https://edoku.app/ios) is a hand-drawn doodle Sudoku app for iOS with zero numbers. Instead of digits, every row, column, and 3×3 box is solved with small hand-drawn illustrations.
+[Edoku](https://edoku.app/ios) is a hand-drawn doodle Sudoku app for iOS. Every row, column, and 3×3 box uses small drawings instead of numbers.
 
 <figure class="text-center">
   <img src="/assets/img/crossposting-doesnt-seem-to-work/edoku-grid.jpg"
@@ -16,31 +16,31 @@ permalink: /crossposting-doesnt-seem-to-work/
   <figcaption class="caption">A 9×9 Edoku puzzle grid: standard Sudoku rules, zero numbers.</figcaption>
 </figure>
 
-Organic posts from the app's Threads account (`@edoku.app`) were already bringing in steady App Store clicks. I wanted to know if we could multiply that distribution automatically by syndicating the same content everywhere else.
+The app's Threads account (`@edoku.app`) was already bringing in App Store clicks. I wanted to multiply that reach by syndicating the same posts everywhere else.
 
-Short answer: it didn't work.
+It didn't work.
 
 ## The problem
 
-Marketing a small iOS app is mostly a math problem. With an install-to-paid conversion rate around 2.5% (and roughly 40–50% of App Store clicks turning into installs), you need about **80–100 real iOS clicks** to earn a single paying user.
+One paying user takes about **80 to 100 real iOS clicks**. The install-to-paid rate is around 2.5%, and roughly 40 to 50% of App Store clicks turn into installs.
 
-Posting organically on one platform works, but it caps your reach to a single audience. Manually reformatting and uploading every post across seven or eight other social networks every day isn't realistic for a tiny team.
+One organic account caps reach at one audience. Reformatting and posting to seven or eight other networks every day is not realistic for a small team.
 
-The tempting engineering fix is obvious: automate crossposting so every post goes everywhere with zero manual effort.
+So I automated it.
 
 ## The solution (and why it failed)
 
-I wired up an AI agent using browser automation and native APIs to pull each `@edoku.app` Threads post and crosspost it across **8 platforms**, three times a day: Instagram, Facebook, Pinterest, Bluesky, Reddit (`r/edoku_app`), Tumblr, Note.com Japan (translated into Japanese), and RedNote (translated into Simplified Chinese).
+I built an AI agent that pulled each `@edoku.app` Threads post and crossposted it to **8 platforms** three times a day: Instagram, Facebook, Pinterest, Bluesky, Reddit (`r/edoku_app`), Tumblr, Note.com Japan (translated), and RedNote (translated).
 
-Media quality stayed strict: full original resolution, no AI text overlays, and clean `utm_source` + `utm_campaign` tags on every `edoku.app/ios` link. Mechanically, the pipeline ran smoothly—publishing roughly 150 crossposts across 5 days completely unattended.
+It ran for 5 days and published roughly 150 crossposts. Media quality stayed strict: full resolution, no AI text overlays, and `utm_source` plus `utm_campaign` tags on every `edoku.app/ios` link.
 
-### First trap: bot traffic looked like growth
+### The bot spike
 
-Our `edoku.app/ios` redirect runs through a Cloudflare Pages Function that logs a server-side `ios_redirected` event in PostHog before forwarding visitors to the App Store. Right after automation went live, raw redirects jumped from ~38/day to 150/day.
+The `edoku.app/ios` redirect logs a server-side `ios_redirected` event in PostHog before sending visitors to the App Store. Raw redirects jumped from about 38 a day to 150 a day right after automation started.
 
-One look at the `user_agent` field burst the bubble. Roughly **80% of the spike was link-preview bots** (`facebookexternalhit/1.1`, `notebot`, `LivelapBot`, `diderot-bot`, `Googlebot-Image`, and spoofed legacy scrapers hitting Bluesky links). Every newly posted UTM URL triggered 3–15 crawler hits within seconds.
+About **80% of that spike was link-preview bots**: `facebookexternalhit/1.1`, `notebot`, `LivelapBot`, `diderot-bot`, `Googlebot-Image`, and spoofed scrapers hitting Bluesky links. Every new UTM URL got 3 to 15 crawler hits within seconds.
 
-### What actually happened once bots were filtered out
+### The real numbers
 
 <figure class="text-center">
   <img src="/assets/img/crossposting-doesnt-seem-to-work/ios-clicks-chart.svg"
@@ -50,41 +50,43 @@ One look at the `user_agent` field burst the bubble. Roughly **80% of the spike 
   <figcaption class="caption">Bot-filtered PostHog data over 7 days (123 real iOS clicks, 143 first_open app installs).</figcaption>
 </figure>
 
-Across all ~150 automated crossposts, the entire 8-platform machine produced **7 real human clicks**, and only **1 of them was on iOS**—roughly 0.01 expected paying users. Meanwhile, the organic Threads account alone drove **89 iOS clicks** (~72% of all iOS traffic), and older organic Pinterest pins drove another **18 iOS clicks**.
+Across roughly 150 automated crossposts, the 8-platform machine produced **7 real human clicks**. Only one was on iOS, which works out to about 0.01 expected paying users.
 
-| Platform | Posts | Views / Impressions | Engagement | 7d Crosspost iOS Clicks | Verdict |
-| --- | ---: | ---: | --- | ---: | --- |
-| **Instagram** (`@edoku.app`) | 20 | 730 reel plays | 6 followers | 0 tracked (bio link only) | Keep lean |
-| **Facebook** (`Edoku` Page) | 20 | 401 reel plays | — | **1** (+1 desktop) | Keep lean |
-| **Pinterest** (`edoku`) | 20 | 133 impressions | 1 save | 0 (older pins got 18) | Keep lean |
-| **Note.com JP** | 20 | 716 impr / 15 PV | 7 likes | 0 | Borderline |
-| **Bluesky** | 20 | — | 2 followers, 6 likes | 0 | Cut |
-| **Reddit** (`r/edoku_app`) | 20 | — | 0 upvotes | 0 | Cut |
-| **Tumblr** | 19 | — | 0 notes | 0 | Cut |
-| **RedNote (小红书)** | 11 | 1 view | 0 likes | 0 | Cut |
+The organic Threads account alone drove **89 iOS clicks**, about 72% of all iOS traffic. Older organic Pinterest pins drove **18 more**.
 
-### Why it broke down
+| Platform | Posts | Reach | 7d iOS clicks | Verdict |
+| --- | ---: | --- | ---: | --- |
+| **Instagram** (`@edoku.app`) | 20 | 730 reel plays | 0 tracked (bio link only) | Keep lean |
+| **Facebook** (`Edoku` Page) | 20 | 401 reel plays | **1** (+1 desktop) | Keep lean |
+| **Pinterest** (`edoku`) | 20 | 133 impressions | 0 (older pins got 18) | Keep lean |
+| **Note.com JP** | 20 | 716 impr / 15 PV | 0 | Borderline |
+| **Bluesky** | 20 | 2 followers | 0 | Cut |
+| **Reddit** (`r/edoku_app`) | 20 | 0 upvotes | 0 | Cut |
+| **Tumblr** | 19 | 0 notes | 0 | Cut |
+| **RedNote (小红书)** | 11 | 1 view | 0 | Cut |
 
-1. **Zero-follower accounts have zero distribution.** Posting 20 times into an empty subreddit (`r/edoku_app`), a 0-follower Tumblr, or a 2-follower Bluesky account is shouting into an empty room.
-2. **Cold accounts get sandboxed.** On RedNote, a brand-new account with an overseas number that immediately started publishing from web Creator Center—without days of normal mobile browsing—landed in a 0-reach cold-start bucket (11 posts, 1 view, and an automatic profile reset).
-3. **Even better creative can't fix zero distribution.** We also tested photorealistic absurd concepts—like a 12,000-year-old doodle Sudoku carved into a French cave—paired with deadpan captions. The images were fun, but a clever post on a 0-follower account still gets a handful of views.
+### Why it failed
+
+1. **Zero-follower accounts have zero distribution.** Posting 20 times into an empty subreddit (`r/edoku_app`), a 0-follower Tumblr, or a 2-follower Bluesky account reaches almost no one.
+2. **New accounts get sandboxed.** RedNote put a new account with an overseas number into a 0-reach bucket after it started posting from the web Creator Center without normal mobile browsing: 11 posts, 1 view, and a profile reset.
+3. **Creative cannot fix zero distribution.** We tested a photorealistic 12,000-year-old doodle Sudoku in a French cave. On a 0-follower account it still got a handful of views.
 
 <figure class="text-center">
   <img src="/assets/img/crossposting-doesnt-seem-to-work/cave-edoku.jpg"
        alt="Photorealistic cave wall painting showing a doodle Sudoku grid in ochre and charcoal"
        loading="lazy"
        style="display: block; max-width: 460px; width: 100%; height: auto; margin: 0 auto; border-radius: 12px;" />
-  <figcaption class="caption">One of our creative tests ("Archaeologists just uncovered a 12,000-year-old Edoku grid in a French cave. Still unsolved."). Fun visual, still bottlenecked by cold-account reach.</figcaption>
+  <figcaption class="caption">A test post ("Archaeologists just uncovered a 12,000-year-old Edoku grid in a French cave. Still unsolved.").</figcaption>
 </figure>
 
 ## Conclusion
 
-Automated crossposting feels productive because the agent is constantly shipping posts and filling up dashboards. In reality, syndicating into cold brand accounts burns tokens without moving real iOS installs.
+Automated crossposting looks productive: the agent keeps shipping posts and the dashboards fill up. It did not move iOS installs.
 
-What I changed after looking at the data:
+What I changed:
 
-- **Pruned the deadweight:** Turned off the empty Reddit sub, Tumblr, Bluesky, and sandboxed RedNote, and dialed the remaining channels (Pinterest, Instagram, Facebook, Note.com JP) down from 3×/day to 1×/day.
-- **Filtered bots in analytics:** Server-side redirect counters are useless without user-agent filtering.
-- **Shifted toward human-led distribution:** The one channel actually converting (Threads) works because a real person is sharing hand-drawn work and replying to real people. Going forward, the bet isn't more syndication—it's real human stories in communities that already exist.
+- Turned off Reddit, Tumblr, Bluesky, and RedNote. Cut Pinterest, Instagram, Facebook, and Note.com Japan from 3 posts a day to 1.
+- Filtered bots in analytics. Server-side redirect counts are useless without user-agent filtering.
+- Moved the effort back to Threads, where a person shares the work and replies to people.
 
-If you're curious about the app behind this experiment, you can see [Edoku on iOS](https://edoku.app/ios).
+[Edoku on iOS](https://edoku.app/ios)
