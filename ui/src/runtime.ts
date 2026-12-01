@@ -105,3 +105,15 @@ if (benchmarkCharts.length) {
     Promise.all(Array.from(benchmarkCharts, mountBenchmarkChart))
   ).catch(() => {})
 }
+
+for (const button of document.querySelectorAll<HTMLButtonElement>(".benchmark-plus[aria-controls]")) {
+  const note = document.getElementById(button.getAttribute("aria-controls")!)
+  if (!note) continue
+  note.hidden = true
+  button.hidden = false
+  button.addEventListener("click", () => {
+    note.hidden = !note.hidden
+    button.setAttribute("aria-expanded", String(!note.hidden))
+    button.textContent = note.hidden ? "+" : "−"
+  })
+}

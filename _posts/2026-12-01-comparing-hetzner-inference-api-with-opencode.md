@@ -15,10 +15,9 @@ _styles: |
     --benchmark-hetzner: oklch(0.77 0.11 245);
     --benchmark-opencode: oklch(0.74 0.14 35);
   }
-  .benchmark-detail { border-bottom: 1px solid var(--border); padding: .9rem 0; }
-  .benchmark-detail summary { cursor: pointer; font-weight: 600; color: var(--foreground); }
-  .benchmark-detail summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-  .benchmark-detail[open] summary { margin-bottom: 1rem; }
+  .benchmark-plus { cursor: pointer; color: var(--muted-foreground); font-weight: 600; width: 1.5rem; height: 1.5rem; line-height: 1; vertical-align: baseline; }
+  .benchmark-plus:hover, .benchmark-plus:focus-visible { color: var(--foreground); background: var(--muted); border-radius: 50%; }
+  .benchmark-aside { color: var(--muted-foreground); font-size: .92em; }
   .benchmark-notes { margin-top: 2rem; font-size: .875rem; color: var(--muted-foreground); }
 ---
 
@@ -32,13 +31,11 @@ Hetzner was faster on a fresh 10,000-token prompt and across four edits to a pot
 | One fresh repository prompt | 2.96 s · 0.850¢ | 19.04 s · 0.628¢ |
 | Four website edits combined | 2m 08s · 12.86¢ | 2m 51s · 6.41¢ |
 
-Prices are estimated US cents per task. I paid **$0 extra on the $40/month Go Plus plan**. The OpenCode column prices those tokens at Console’s promotional pay-as-you-go rates.
+The table compares estimated pay-as-you-go prices. I paid **$0 extra on my $40/month Go Plus subscription**. <button hidden type="button" class="benchmark-plus" aria-label="How OpenCode prices were calculated" aria-expanded="false" aria-controls="note-prices">+</button> <span class="benchmark-aside" id="note-prices">I applied OpenCode Console’s promotional rates to the fresh input, cached input, and output tokens measured on Go Plus. All prices are US cents before tax.</span>
 
-<details class="benchmark-detail" id="one-api-request">
-<summary>API requests · speed and price for three prompt types</summary>
-<div markdown="1">
+<span id="one-api-request"></span>
 
-Four requests per provider in each setting. Time is the median from sending the prompt to the end of the answer. Price is the average per request. The short task asked for JavaScript. The other two used a fresh or repeated repository prefix of about 10,000 tokens. Across all 12 requests per provider, median generation speed was 142 output tokens/s on Hetzner and 75 on OpenCode, including reasoning tokens.
+**Hetzner generated 142 output tokens/s. OpenCode generated 75.** <button hidden type="button" class="benchmark-plus" aria-label="How generation speed was measured" aria-expanded="false" aria-controls="note-speed">+</button> <span class="benchmark-aside" id="note-speed">Medians across 12 requests per provider, including reasoning tokens. Each prompt type ran four times. The chart shows median time to the complete answer and average price per request.</span>
 
 <div class="glm-benchmark not-prose rounded-xl border border-border bg-card p-3" data-benchmark-chart="streaming" data-benchmark-source="{{ chart_data }}" hidden></div>
 
@@ -48,14 +45,10 @@ Four requests per provider in each setting. Time is the median from sending the 
 | Fresh repo | 2.96 s · 0.850¢ | 19.04 s · 0.628¢ |
 | Repeated repo | 2.21 s · 0.283¢ | 16.42 s · 0.284¢ |
 
-</div>
-</details>
 
-<details class="benchmark-detail" id="four-edits-to-a-pottery-studio-website">
-<summary>Website edits · time, cost, and browser checks</summary>
-<div markdown="1">
+<span id="four-edits-to-a-pottery-studio-website"></span>
 
-One continuous Pi session per provider. Each row includes every model request and tool call for that edit, including work that failed its browser check.
+**Hetzner finished three of the four website edits faster.** OpenCode was slightly faster on mobile booking. <button hidden type="button" class="benchmark-plus" aria-label="What the edit timings include" aria-expanded="false" aria-controls="note-turns">+</button> <span class="benchmark-aside" id="note-turns">Each provider ran one continuous Pi session. Times and costs include every model request and tool call, including edits that failed browser checks.</span>
 
 <div class="glm-benchmark not-prose rounded-xl border border-border bg-card p-3" data-benchmark-chart="turns" data-benchmark-source="{{ chart_data }}" hidden></div>
 
@@ -84,12 +77,8 @@ One continuous Pi session per provider. Each row includes every model request an
   </figure>
 </div>
 
-</div>
-</details>
 
-<details class="benchmark-detail" id="pi-demo">
-<summary>Watch the Pi demo · 8.64 s vs. 29.47 s</summary>
-<div markdown="1">
+<span id="pi-demo"></span>
 
 Both providers started with the same site and received one new prompt to add opening hours and a contact link. Both made the edit. Hetzner took **8.64 s** and OpenCode Go Plus took **29.47 s**.
 
@@ -100,12 +89,8 @@ Both providers started with the same site and received one new prompt to add ope
   <figcaption class="caption">Real-time replay of the recorded Pi events from this separate run. The video has no audio. <a href="{{ assets }}pi-demo.mp4">Open video</a></figcaption>
 </figure>
 
-</div>
-</details>
 
-<details class="benchmark-detail" id="price">
-<summary>Billing · token rates and total spend</summary>
-<div markdown="1">
+<span id="price"></span>
 
 Hetzner charged **$0.26 before VAT** for the original tests, including setup. The demo added **about $0.01** at list rates. I used an existing OpenCode Go Plus subscription. Its API reported **$0 in cash charges** for the website run and the demo.
 
@@ -117,19 +102,12 @@ Hetzner charged **$0.26 before VAT** for the original tests, including setup. Th
 
 Prices on December 1, 2026. Speed measurements used OpenCode Go Plus. [Hetzner](https://www.hetzner.com/ai/inference-api/) · [OpenCode](https://opencode.ai/docs/console/models/) · [Z.ai](https://docs.z.ai/guides/overview/pricing)
 
-</div>
-</details>
 
-<details class="benchmark-detail" id="does-either-deployment-look-misconfigured">
-<summary>Model configuration · what the tests establish</summary>
-<div markdown="1">
+<span id="does-either-deployment-look-misconfigured"></span>
 
-I don’t see evidence of a serving misconfiguration in either route. Hetzner’s agent wrote a CSS rule that overrode the dialog’s hidden state, a concrete failure on this task. OpenCode’s longer waits are compatible with queueing or routing delays. One website run and latency measurements give me little basis to judge perplexity.
+**The results give me little reason to suspect either provider misconfigured GLM-5.3.** Hetzner’s booking failure came from a CSS rule that kept the dialog visible. <button hidden type="button" class="benchmark-plus" aria-label="Limits of the model comparison" aria-expanded="false" aria-controls="note-model">+</button> <span class="benchmark-aside" id="note-model">Both endpoints reported GLM-5.3. Their checkpoint revisions, precision, and chat templates remain unknown. Comparing perplexity would require token probabilities for the same held-out text.</span>
 
-The model-list endpoints confirmed the GLM-5.3 IDs. The exact checkpoint revision, precision, and chat template remain unknown. To compare perplexity, I’d score the same held-out token sequences against both routes and a Z.ai reference. These runs collected timings and token counts, so they don’t answer that question. [Z.ai model card](https://huggingface.co/zai-org/GLM-5.3) · [Hetzner docs](https://docs.hetzner.com/ai/inference-api/) · [OpenCode Go docs](https://opencode.ai/docs/console/go/)
 
-</div>
-</details>
 
 <footer class="benchmark-notes" aria-label="Benchmark notes" markdown="1">
 
