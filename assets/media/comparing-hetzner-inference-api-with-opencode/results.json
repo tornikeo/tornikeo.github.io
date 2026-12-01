@@ -1924,5 +1924,463 @@
         "page_error_count": 0
       }
     ]
+  },
+  "demo": {
+    "date": "2026-12-01",
+    "prompt": "Add the studio's opening hours (Tuesday to Sunday, 10 am to 6 pm) and an email link (hello@softclay.example) to this page. Make them easy to find on mobile. Keep the rest of the site as it is.",
+    "fixture": {
+      "provider": "opencode-go",
+      "agentic_turn": 1
+    },
+    "harness": "Pi Agent Core 1.7.0",
+    "request_settings": {
+      "reasoning_effort": "low",
+      "temperature": 0.2,
+      "max_model_calls_per_provider": 8
+    },
+    "playback_speed": 1,
+    "events": [
+      {
+        "provider": "hetzner",
+        "status": "started",
+        "atMs": 0
+      },
+      {
+        "provider": "hetzner",
+        "request": 1,
+        "atMs": 4
+      },
+      {
+        "provider": "opencode-go",
+        "status": "started",
+        "atMs": 44
+      },
+      {
+        "provider": "opencode-go",
+        "request": 1,
+        "atMs": 44
+      },
+      {
+        "provider": "hetzner",
+        "call": 1,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 468,
+        "atMs": 472
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "list",
+        "atMs": 472
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "list",
+        "error": false,
+        "atMs": 479
+      },
+      {
+        "provider": "hetzner",
+        "request": 2,
+        "atMs": 480
+      },
+      {
+        "provider": "hetzner",
+        "call": 2,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 470,
+        "atMs": 950
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "read",
+        "path": "index.html",
+        "atMs": 950
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "read",
+        "error": false,
+        "atMs": 955
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "read",
+        "path": "styles.css",
+        "atMs": 955
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "read",
+        "error": false,
+        "atMs": 956
+      },
+      {
+        "provider": "hetzner",
+        "request": 3,
+        "atMs": 956
+      },
+      {
+        "provider": "hetzner",
+        "call": 3,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 1680,
+        "atMs": 2637
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 2637
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 2639
+      },
+      {
+        "provider": "hetzner",
+        "request": 4,
+        "atMs": 2639
+      },
+      {
+        "provider": "hetzner",
+        "call": 4,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 1084,
+        "atMs": 3723
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 3723
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 3725
+      },
+      {
+        "provider": "hetzner",
+        "request": 5,
+        "atMs": 3725
+      },
+      {
+        "provider": "opencode-go",
+        "call": 1,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 4142,
+        "atMs": 4186
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "list",
+        "atMs": 4186
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "list",
+        "error": false,
+        "atMs": 4187
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "read",
+        "path": "index.html",
+        "atMs": 4187
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "read",
+        "error": false,
+        "atMs": 4188
+      },
+      {
+        "provider": "opencode-go",
+        "request": 2,
+        "atMs": 4188
+      },
+      {
+        "provider": "hetzner",
+        "call": 5,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 978,
+        "atMs": 4703
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 4703
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 4705
+      },
+      {
+        "provider": "hetzner",
+        "request": 6,
+        "atMs": 4706
+      },
+      {
+        "provider": "hetzner",
+        "call": 6,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 1763,
+        "atMs": 6469
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "edit",
+        "path": "styles.css",
+        "atMs": 6469
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 6472
+      },
+      {
+        "provider": "hetzner",
+        "request": 7,
+        "atMs": 6472
+      },
+      {
+        "provider": "hetzner",
+        "call": 7,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 1105,
+        "atMs": 7577
+      },
+      {
+        "provider": "hetzner",
+        "toolStart": "edit",
+        "path": "styles.css",
+        "atMs": 7577
+      },
+      {
+        "provider": "hetzner",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 7579
+      },
+      {
+        "provider": "hetzner",
+        "request": 8,
+        "atMs": 7579
+      },
+      {
+        "provider": "opencode-go",
+        "call": 2,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 4369,
+        "atMs": 8557
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "read",
+        "path": "styles.css",
+        "atMs": 8557
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "read",
+        "error": false,
+        "atMs": 8559
+      },
+      {
+        "provider": "opencode-go",
+        "request": 3,
+        "atMs": 8559
+      },
+      {
+        "provider": "hetzner",
+        "call": 8,
+        "status": 200,
+        "reason": "stop",
+        "durationMs": 1060,
+        "atMs": 8640
+      },
+      {
+        "provider": "hetzner",
+        "status": "settled",
+        "ms": 8640,
+        "calls": 8,
+        "tools": 8,
+        "cap": null,
+        "atMs": 8643
+      },
+      {
+        "provider": "opencode-go",
+        "call": 3,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 15751,
+        "atMs": 24310
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 24310
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 24312
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 24312
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 24313
+      },
+      {
+        "provider": "opencode-go",
+        "request": 4,
+        "atMs": 24314
+      },
+      {
+        "provider": "opencode-go",
+        "call": 4,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 2495,
+        "atMs": 26809
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "edit",
+        "path": "index.html",
+        "atMs": 26809
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 26812
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "edit",
+        "path": "styles.css",
+        "atMs": 26812
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "edit",
+        "error": false,
+        "atMs": 26814
+      },
+      {
+        "provider": "opencode-go",
+        "request": 5,
+        "atMs": 26814
+      },
+      {
+        "provider": "opencode-go",
+        "call": 5,
+        "status": 200,
+        "reason": "toolUse",
+        "durationMs": 956,
+        "atMs": 27770
+      },
+      {
+        "provider": "opencode-go",
+        "toolStart": "bash",
+        "atMs": 27770
+      },
+      {
+        "provider": "opencode-go",
+        "toolEnd": "bash",
+        "error": false,
+        "atMs": 27782
+      },
+      {
+        "provider": "opencode-go",
+        "request": 6,
+        "atMs": 27782
+      },
+      {
+        "provider": "opencode-go",
+        "call": 6,
+        "status": 200,
+        "reason": "stop",
+        "durationMs": 1733,
+        "atMs": 29514
+      },
+      {
+        "provider": "opencode-go",
+        "status": "settled",
+        "ms": 29471,
+        "calls": 6,
+        "tools": 8,
+        "cap": null,
+        "atMs": 29523
+      }
+    ],
+    "turns": [
+      {
+        "provider": "hetzner",
+        "wall_ms": 8640,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "calls": 8,
+        "tools": 8,
+        "list_rate_usd": 0.01077603,
+        "billing_sources": [],
+        "reported_cash_usd": null,
+        "visible_contact_strip_at_390x844": true
+      },
+      {
+        "provider": "opencode-go",
+        "wall_ms": 29471,
+        "http_statuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200
+        ],
+        "calls": 6,
+        "tools": 8,
+        "list_rate_usd": 0.0180294,
+        "billing_sources": [
+          "go-plus"
+        ],
+        "reported_cash_usd": 0,
+        "visible_contact_strip_at_390x844": true
+      }
+    ]
   }
 }

@@ -98,3 +98,10 @@ if (previews.length) {
   document.addEventListener("visibilitychange", syncPlayback)
   motion.addEventListener("change", syncPlayback)
 }
+
+const benchmarkCharts = document.querySelectorAll<HTMLElement>("[data-benchmark-chart]")
+if (benchmarkCharts.length) {
+  void import("./benchmark-charts").then(({ mountBenchmarkChart }) =>
+    Promise.all(Array.from(benchmarkCharts, mountBenchmarkChart))
+  ).catch(() => {})
+}
