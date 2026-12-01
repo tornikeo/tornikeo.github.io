@@ -2382,5 +2382,102 @@
         "visible_contact_strip_at_390x844": true
       }
     ]
+  },
+  "task_comparison": {
+    "usd_per_million_tokens": {
+      "hetzner": {
+        "fresh_input": 0.74,
+        "cache_read": 0.186,
+        "output": 2.97
+      },
+      "opencode-go": {
+        "fresh_input": 0.56,
+        "cache_read": 0.104,
+        "output": 1.76
+      }
+    },
+    "cost_basis": "Estimated PAYG US cents for observed token usage. OpenCode Console promotional rates applied to Go Plus traffic.",
+    "streaming_statistics": "Median end-to-end seconds and mean price per request, four requests per condition per provider.",
+    "streaming": [
+      {
+        "task": "Short JS",
+        "hetzner": {
+          "seconds": 2.814,
+          "cents": 0.12491
+        },
+        "opencode-go": {
+          "seconds": 11.571,
+          "cents": 0.07114
+        }
+      },
+      {
+        "task": "Fresh repo",
+        "hetzner": {
+          "seconds": 2.957,
+          "cents": 0.85012
+        },
+        "opencode-go": {
+          "seconds": 19.039,
+          "cents": 0.62844
+        }
+      },
+      {
+        "task": "Repeated repo",
+        "hetzner": {
+          "seconds": 2.207,
+          "cents": 0.28295
+        },
+        "opencode-go": {
+          "seconds": 16.418,
+          "cents": 0.2842
+        }
+      }
+    ],
+    "turns": [
+      {
+        "task": "Build site",
+        "hetzner": {
+          "seconds": 32.99,
+          "cents": 1.55628
+        },
+        "opencode-go": {
+          "seconds": 58.855,
+          "cents": 1.0789
+        }
+      },
+      {
+        "task": "Filters + booking",
+        "hetzner": {
+          "seconds": 39.319,
+          "cents": 2.74271
+        },
+        "opencode-go": {
+          "seconds": 41.624,
+          "cents": 1.22769
+        }
+      },
+      {
+        "task": "Mobile booking",
+        "hetzner": {
+          "seconds": 34.686,
+          "cents": 3.4607
+        },
+        "opencode-go": {
+          "seconds": 34.47,
+          "cents": 1.49338
+        }
+      },
+      {
+        "task": "Save + cancel",
+        "hetzner": {
+          "seconds": 20.795,
+          "cents": 5.09909
+        },
+        "opencode-go": {
+          "seconds": 35.598,
+          "cents": 2.61048
+        }
+      }
+    ]
   }
 }

@@ -4,8 +4,8 @@ title: "Comparing hetzner inference API with OpenCode"
 date: 2026-12-01 16:35:00 +0400
 description: "GLM-5.3 on Hetzner and OpenCode Go Plus. Interactive benchmarks, website screenshots, and a side-by-side Pi demo."
 permalink: /comparing-hetzner-inference-api-with-opencode/
-og_image: https://tornikeo.com/assets/media/comparing-hetzner-inference-api-with-opencode/streaming-latency.png
-og_image_alt: "GLM-5.3 latency to first visible text on Hetzner and OpenCode Go Plus"
+og_image: https://tornikeo.com/assets/media/comparing-hetzner-inference-api-with-opencode/pi-demo-poster.jpg
+og_image_alt: "Side-by-side Pi harness run on Hetzner and OpenCode Go Plus"
 _styles: |
   .glm-benchmark {
     --benchmark-hetzner: oklch(0.48 0.13 250);
@@ -20,58 +20,43 @@ _styles: |
 {% assign assets = '/assets/media/comparing-hetzner-inference-api-with-opencode/' | relative_url %}
 {% assign chart_data = assets | append: 'results.json' %}
 
-I tested **GLM-5.3 on December 1, 2026** from one Linux machine. Both routes received the same prompts and a low reasoning effort setting, with one active request per provider.
+**Hetzner finished the four website edits in 2:08 for 12.86¢. OpenCode Go Plus took 2:51 and produced the working booking flow.** Go Plus costs $40/month. These edits incurred $0 extra on my subscription. At OpenCode Console’s promotional token prices, the same OpenCode usage would cost 6.41¢.
 
-## Streaming speed
+I tested GLM-5.3 on December 1, 2026, using Pi from one machine with low reasoning effort. All prices below are US cents before tax. I priced each task’s fresh input, cached input, and output separately. OpenCode timings come from Go Plus. Its per-task prices are estimates for paying by the token through Console. [OpenCode Go plans](https://opencode.ai/docs/console/go/)
 
-On a cold 10,000-token prompt, median time to first visible text was **0.73 s on Hetzner** and **15.70 s on OpenCode Go Plus**. Across 12 requests each, median generation speed was **142 vs. 75 output tokens/s**, including reasoning.
+## One API request
 
-<figure class="glm-benchmark rounded-xl border border-border bg-card px-3 py-4 sm:px-5">
-  <div class="not-prose flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground">
-    <span><span aria-hidden="true" style="color:var(--benchmark-hetzner)">●</span> Hetzner</span>
-    <span><span aria-hidden="true" style="color:var(--benchmark-opencode)">◆</span> OpenCode Go Plus</span>
-  </div>
-  <div class="not-prose" data-benchmark-chart="streaming" data-benchmark-source="{{ chart_data }}" hidden></div>
-  <figcaption class="caption">Seconds to first visible text on a log scale. Small marks show individual requests. Large marks show medians.</figcaption>
-  <details class="text-sm">
-    <summary>View median values</summary>
-    <table>
-      <thead><tr><th scope="col">Prompt</th><th scope="col">Hetzner</th><th scope="col">OpenCode Go Plus</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Short</th><td>0.37 s</td><td>5.64 s</td></tr>
-        <tr><th scope="row">Cold ~10k</th><td>0.73 s</td><td>15.70 s</td></tr>
-        <tr><th scope="row">Warm ~10k</th><td>0.43 s</td><td>10.55 s</td></tr>
-      </tbody>
-    </table>
-  </details>
-</figure>
+Four requests per provider in each setting. Time is the median from sending the prompt to the end of the answer. Price is the average per request. The short task asked for JavaScript. The other two used a fresh or repeated repository prefix of about 10,000 tokens. Across all 12 requests per provider, median generation speed was 142 output tokens/s on Hetzner and 75 on OpenCode, including reasoning tokens. I didn’t grade these answers.
 
-## Four prompts to build a website
+<div class="glm-benchmark not-prose rounded-xl border border-border bg-card p-3" data-benchmark-chart="streaming" data-benchmark-source="{{ chart_data }}" hidden></div>
 
-Both agents built a pottery studio site. The follow-ups asked for workshop filters, mobile booking, and saved bookings with cancellation. Hetzner finished in **2:08** and OpenCode Go Plus in **2:51**.
+| Task | Hetzner | OpenCode |
+|---|---:|---:|
+| Short JS | 2.81 s · 0.125¢ | 11.57 s · 0.071¢ |
+| Fresh repo | 2.96 s · 0.850¢ | 19.04 s · 0.628¢ |
+| Repeated repo | 2.21 s · 0.283¢ | 16.42 s · 0.284¢ |
 
-<figure class="glm-benchmark rounded-xl border border-border bg-card px-3 py-4 sm:px-5">
-  <div class="not-prose flex flex-wrap gap-x-5 gap-y-1 text-sm text-foreground">
-    <span><span aria-hidden="true" style="color:var(--benchmark-hetzner)">■</span> Hetzner</span>
-    <span><span aria-hidden="true" style="color:var(--benchmark-opencode)">■</span> OpenCode Go Plus</span>
-  </div>
-  <div class="not-prose" data-benchmark-chart="turns" data-benchmark-source="{{ chart_data }}" hidden></div>
-  <figcaption class="caption">Seconds per prompt, including model requests and local tool calls.</figcaption>
-  <details class="text-sm">
-    <summary>View per-prompt times</summary>
-    <table>
-      <thead><tr><th scope="col">Prompt</th><th scope="col">Hetzner</th><th scope="col">OpenCode Go Plus</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Build</th><td>32.99 s</td><td>58.86 s</td></tr>
-        <tr><th scope="row">Filters + booking</th><td>39.32 s</td><td>41.62 s</td></tr>
-        <tr><th scope="row">Mobile + confirm</th><td>34.69 s</td><td>34.47 s</td></tr>
-        <tr><th scope="row">Save + cancel</th><td>20.80 s</td><td>35.60 s</td></tr>
-      </tbody>
-    </table>
-  </details>
-</figure>
+## Four edits to a pottery studio website
 
-**OpenCode passed the final browser checks.** I filtered workshops, booked, refreshed, and cancelled. Hetzner’s second turn introduced a CSS bug that held the booking dialog open over the page. The next two prompts left it there. OpenCode hit the 12-call cap on the last turn and its saved site still passed.
+One continuous Pi session per provider. Each row includes every model request and tool call for that edit, including work that failed its browser check.
+
+<div class="glm-benchmark not-prose rounded-xl border border-border bg-card p-3" data-benchmark-chart="turns" data-benchmark-source="{{ chart_data }}" hidden></div>
+
+| Task | Hetzner | OpenCode |
+|---|---:|---:|
+| Build site | 32.99 s · 1.556¢ | 58.85 s · 1.079¢ |
+| Filters + booking | 39.32 s · 2.743¢ | 41.62 s · 1.228¢ |
+| Mobile booking | 34.69 s · 3.461¢ | 34.47 s · 1.493¢ |
+| Save + cancel | 20.80 s · 5.099¢ | 35.60 s · 2.610¢ |
+
+| Browser check after each edit | Hetzner | OpenCode Go Plus |
+|---|---|---|
+| Initial site and booking | Booking worked at 390 px | Booking worked, page overflowed at 390 px |
+| Workshop filters | Stuck dialog blocked clicks | Filter and booking passed |
+| Mobile booking | Dialog still blocked the page | Fit at 320 and 390 px, rejected invalid email, confirmed booking |
+| Save and cancel | Dialog blocked the flow | Booking survived refresh and could be cancelled |
+
+OpenCode reached the 12-call limit on the final edit. I tested the files both agents had saved.
 
 <div class="grid grid-cols-2 items-start gap-3 sm:gap-5">
   <figure class="m-0">
