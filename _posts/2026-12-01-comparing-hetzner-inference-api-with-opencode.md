@@ -113,6 +113,4 @@ Prices on December 1, 2026. Speed measurements used OpenCode Go Plus. [Hetzner](
 
 **Test notes.** Both routes used GLM-5.3 in Pi on one machine at low reasoning effort. I checked the saved websites in a browser. The standalone API answers were ungraded. OpenCode reached the 12-call cap on the last website edit.
 
-[Download the prompts, timings, token counts, and browser checks (JSON)]({{ chart_data }})
-
 </footer>
