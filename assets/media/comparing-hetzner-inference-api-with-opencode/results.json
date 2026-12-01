@@ -1,0 +1,1928 @@
+{
+  "benchmark_date": "2026-12-01",
+  "model": "GLM-5.3",
+  "providers": {
+    "hetzner": {
+      "label": "Hetzner Inference API",
+      "model_id": "zai-org/GLM-5.3",
+      "billing": "usage-based",
+      "usd_per_million_tokens": {
+        "fresh_input": 0.74,
+        "cache_read": 0.186,
+        "output": 2.97
+      }
+    },
+    "opencode-go": {
+      "label": "OpenCode Go Plus",
+      "model_id": "glm-5.3",
+      "billing": "subscription allowance",
+      "list_usd_per_million_tokens": {
+        "fresh_input": 1.4,
+        "cache_read": 0.26,
+        "output": 4.4
+      }
+    }
+  },
+  "streaming": {
+    "settings": {
+      "harness": "Pi AI 1.7.0",
+      "reasoning_effort": "low",
+      "temperature": 0.2,
+      "max_output_tokens": 1536,
+      "concurrency_per_provider": 1,
+      "phase_definitions": {
+        "short": "Standalone JavaScript task",
+        "cold": "About 10,000 input tokens with a fresh repository prefix",
+        "warm": "The same repository prefix with a different question"
+      },
+      "metric_definitions": {
+        "firstTextMs": "Elapsed time to first non-whitespace answer text",
+        "firstDeltaMs": "Elapsed time to first nonempty chunk, including reasoning",
+        "decodeTokensPerSecond": "Reported output tokens divided by the interval between first and last nonempty streamed chunks",
+        "estimatedCost": "Hetzner USD or OpenCode Go Plus USD-equivalent at list rates"
+      }
+    },
+    "summary": [
+      {
+        "provider": "hetzner",
+        "phase": "short",
+        "requests": 4,
+        "median_first_visible_ms": 369.606,
+        "median_total_ms": 2814.458,
+        "median_output_tokens_per_second": 148.077
+      },
+      {
+        "provider": "hetzner",
+        "phase": "cold",
+        "requests": 4,
+        "median_first_visible_ms": 733.591,
+        "median_total_ms": 2957.071,
+        "median_output_tokens_per_second": 140.913
+      },
+      {
+        "provider": "hetzner",
+        "phase": "warm",
+        "requests": 4,
+        "median_first_visible_ms": 426.932,
+        "median_total_ms": 2206.627,
+        "median_output_tokens_per_second": 140.903
+      },
+      {
+        "provider": "opencode-go",
+        "phase": "short",
+        "requests": 4,
+        "median_first_visible_ms": 5638.605,
+        "median_total_ms": 11571.059,
+        "median_output_tokens_per_second": 90.786
+      },
+      {
+        "provider": "opencode-go",
+        "phase": "cold",
+        "requests": 4,
+        "median_first_visible_ms": 15704.07,
+        "median_total_ms": 19039.293,
+        "median_output_tokens_per_second": 79.548
+      },
+      {
+        "provider": "opencode-go",
+        "phase": "warm",
+        "requests": 4,
+        "median_first_visible_ms": 10547.196,
+        "median_total_ms": 16418.136,
+        "median_output_tokens_per_second": 64.576
+      }
+    ],
+    "overall_median_output_tokens_per_second": {
+      "hetzner": 141.57,
+      "opencode-go": 74.748
+    },
+    "requests": [
+      {
+        "name": "hetzner",
+        "phase": "short",
+        "cohort": "short-1",
+        "httpStatus": 200,
+        "headerMs": 406.491348,
+        "firstDeltaMs": 408.203482,
+        "firstTextMs": 463.85392199999995,
+        "lastDeltaMs": 2770.559322,
+        "elapsedMs": 2780.472648,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 349,
+        "reasoning": 8,
+        "decodeTokensPerSecond": 147.73388246200875,
+        "estimatedCost": 0.00120155,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "cold",
+        "cohort": "repo-1",
+        "httpStatus": 200,
+        "headerMs": 911.7434000000003,
+        "firstDeltaMs": 912.3057650000001,
+        "firstTextMs": 912.3057650000001,
+        "lastDeltaMs": 3079.0515780000005,
+        "elapsedMs": 3088.8483480000004,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 305,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 140.76408878700343,
+        "estimatedCost": 0.008499729999999999,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "warm",
+        "cohort": "repo-1",
+        "httpStatus": 200,
+        "headerMs": 346.5659569999998,
+        "firstDeltaMs": 346.8188190000001,
+        "firstTextMs": 507.10432299999957,
+        "lastDeltaMs": 3246.752224,
+        "elapsedMs": 3254.7680199999995,
+        "stopReason": "stop",
+        "input": 90,
+        "cacheRead": 10176,
+        "cacheWrite": 0,
+        "output": 407,
+        "reasoning": 22,
+        "decodeTokensPerSecond": 140.34805050980128,
+        "estimatedCost": 0.0031681260000000003,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "short",
+        "cohort": "short-2",
+        "httpStatus": 200,
+        "headerMs": 334.2186440000005,
+        "firstDeltaMs": 334.5011740000009,
+        "firstTextMs": 438.8877300000004,
+        "lastDeltaMs": 2840.884274,
+        "elapsedMs": 2848.442930000001,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 372,
+        "reasoning": 15,
+        "decodeTokensPerSecond": 148.4210454499155,
+        "estimatedCost": 0.00126986,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "cold",
+        "cohort": "repo-2",
+        "httpStatus": 200,
+        "headerMs": 708.4739730000001,
+        "firstDeltaMs": 708.6873199999991,
+        "firstTextMs": 708.6873199999991,
+        "lastDeltaMs": 2766.3953789999996,
+        "elapsedMs": 2774.395654,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 290,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 140.9335006156964,
+        "estimatedCost": 0.00845518,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "warm",
+        "cohort": "repo-2",
+        "httpStatus": 200,
+        "headerMs": 350.77059999999983,
+        "firstDeltaMs": 351.78976800000055,
+        "firstTextMs": 351.78976800000055,
+        "lastDeltaMs": 2258.7932139999994,
+        "elapsedMs": 2264.578921000002,
+        "stopReason": "stop",
+        "input": 90,
+        "cacheRead": 10176,
+        "cacheWrite": 0,
+        "output": 268,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 140.53461757614474,
+        "estimatedCost": 0.002755296,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "short",
+        "cohort": "short-3",
+        "httpStatus": 200,
+        "headerMs": 192.81449799999973,
+        "firstDeltaMs": 193.23748799999885,
+        "firstTextMs": 300.3235700000005,
+        "lastDeltaMs": 2992.545414,
+        "elapsedMs": 3000.7297230000004,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 411,
+        "reasoning": 15,
+        "decodeTokensPerSecond": 146.82200417561344,
+        "estimatedCost": 0.00138569,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "cold",
+        "cohort": "repo-3",
+        "httpStatus": 200,
+        "headerMs": 752.5706800000007,
+        "firstDeltaMs": 752.8239410000024,
+        "firstTextMs": 752.8239410000024,
+        "lastDeltaMs": 2964.028774000002,
+        "elapsedMs": 2970.225165,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 314,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 142.00403115707192,
+        "estimatedCost": 0.008526460000000001,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "warm",
+        "cohort": "repo-3",
+        "httpStatus": 200,
+        "headerMs": 344.0710790000012,
+        "firstDeltaMs": 344.28028500000073,
+        "firstTextMs": 502.07440000000133,
+        "lastDeltaMs": 2141.7087820000015,
+        "elapsedMs": 2148.6758630000004,
+        "stopReason": "stop",
+        "input": 90,
+        "cacheRead": 10176,
+        "cacheWrite": 0,
+        "output": 255,
+        "reasoning": 22,
+        "decodeTokensPerSecond": 141.86934302288404,
+        "estimatedCost": 0.002716686,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "short",
+        "cohort": "short-4",
+        "httpStatus": 200,
+        "headerMs": 188.9841239999987,
+        "firstDeltaMs": 189.30891899999915,
+        "firstTextMs": 288.9878179999978,
+        "lastDeltaMs": 2396.7755529999995,
+        "elapsedMs": 2403.925625,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 328,
+        "reasoning": 14,
+        "decodeTokensPerSecond": 148.58661732324964,
+        "estimatedCost": 0.00113918,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "cold",
+        "cohort": "repo-4",
+        "httpStatus": 200,
+        "headerMs": 712.6089310000025,
+        "firstDeltaMs": 714.3572659999991,
+        "firstTextMs": 714.3572659999991,
+        "lastDeltaMs": 2935.9093009999997,
+        "elapsedMs": 2943.916981000002,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 313,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 140.89249095621562,
+        "estimatedCost": 0.00852349,
+        "currency": "USD"
+      },
+      {
+        "name": "hetzner",
+        "phase": "warm",
+        "cohort": "repo-4",
+        "httpStatus": 200,
+        "headerMs": 338.8433420000001,
+        "firstDeltaMs": 343.31827500000145,
+        "firstTextMs": 343.31827500000145,
+        "lastDeltaMs": 2056.332749000001,
+        "elapsedMs": 2064.0264430000025,
+        "stopReason": "stop",
+        "input": 90,
+        "cacheRead": 10176,
+        "cacheWrite": 0,
+        "output": 242,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 141.2714274590537,
+        "estimatedCost": 0.002678076,
+        "currency": "USD"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "short",
+        "cohort": "short-1",
+        "httpStatus": 200,
+        "headerMs": 6259.31785,
+        "firstDeltaMs": 6388.050337000001,
+        "firstTextMs": 6388.050337000001,
+        "lastDeltaMs": 16233.456997000001,
+        "elapsedMs": 16274.652488,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 325,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 33.01031752405034,
+        "estimatedCost": 0.0017422000000000002,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "cold",
+        "cohort": "repo-1",
+        "httpStatus": 200,
+        "headerMs": 37569.740984000004,
+        "firstDeltaMs": 38195.30346,
+        "firstTextMs": 38195.30346,
+        "lastDeltaMs": 42801.687157,
+        "elapsedMs": 42820.133019,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 249,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 54.055418822831975,
+        "estimatedCost": 0.0154624,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "warm",
+        "cohort": "repo-1",
+        "httpStatus": 200,
+        "headerMs": 8945.921179999998,
+        "firstDeltaMs": 9130.376746999995,
+        "firstTextMs": 11062.765808000004,
+        "lastDeltaMs": 18039.648775,
+        "elapsedMs": 18065.467782,
+        "stopReason": "stop",
+        "input": 154,
+        "cacheRead": 10112,
+        "cacheWrite": 0,
+        "output": 300,
+        "reasoning": 43,
+        "decodeTokensPerSecond": 33.672784831034654,
+        "estimatedCost": 0.004164719999999999,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "short",
+        "cohort": "short-2",
+        "httpStatus": 200,
+        "headerMs": 3629.60484,
+        "firstDeltaMs": 3634.895718999993,
+        "firstTextMs": 3677.563865999997,
+        "lastDeltaMs": 6842.078213999994,
+        "elapsedMs": 6883.510488999993,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 355,
+        "reasoning": 8,
+        "decodeTokensPerSecond": 110.68905512968007,
+        "estimatedCost": 0.0018742000000000003,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "cold",
+        "cohort": "repo-2",
+        "httpStatus": 200,
+        "headerMs": 19361.436031999998,
+        "firstDeltaMs": 19390.529305999997,
+        "firstTextMs": 19390.529305999997,
+        "lastDeltaMs": 22347.118889999998,
+        "elapsedMs": 22349.760303000003,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 328,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 110.93863070309723,
+        "estimatedCost": 0.01581,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "warm",
+        "cohort": "repo-2",
+        "httpStatus": 200,
+        "headerMs": 16253.945325000008,
+        "firstDeltaMs": 16315.865831000003,
+        "firstTextMs": 18717.974355,
+        "lastDeltaMs": 22333.488419,
+        "elapsedMs": 22377.09857500001,
+        "stopReason": "stop",
+        "input": 154,
+        "cacheRead": 10112,
+        "cacheWrite": 0,
+        "output": 311,
+        "reasoning": 42,
+        "decodeTokensPerSecond": 51.681539586776104,
+        "estimatedCost": 0.00421312,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "short",
+        "cohort": "short-3",
+        "httpStatus": 200,
+        "headerMs": 4829.327757000006,
+        "firstDeltaMs": 4889.159020000006,
+        "firstTextMs": 4889.159020000006,
+        "lastDeltaMs": 9431.899454000013,
+        "elapsedMs": 9480.289393,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 322,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 70.88232415614164,
+        "estimatedCost": 0.0017290000000000003,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "cold",
+        "cohort": "repo-3",
+        "httpStatus": 200,
+        "headerMs": 11984.277360000007,
+        "firstDeltaMs": 12017.609843000013,
+        "firstTextMs": 12017.609843000013,
+        "lastDeltaMs": 15669.801879000006,
+        "elapsedMs": 15728.824982999999,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 318,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 87.07099650441289,
+        "estimatedCost": 0.015766,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "warm",
+        "cohort": "repo-3",
+        "httpStatus": 200,
+        "headerMs": 7185.915012000012,
+        "firstDeltaMs": 7186.057180000003,
+        "firstTextMs": 7854.0895010000095,
+        "lastDeltaMs": 10514.859840999998,
+        "elapsedMs": 10520.241126999987,
+        "stopReason": "stop",
+        "input": 154,
+        "cacheRead": 10112,
+        "cacheWrite": 0,
+        "output": 276,
+        "reasoning": 49,
+        "decodeTokensPerSecond": 82.91269507609915,
+        "estimatedCost": 0.00405912,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "short",
+        "cohort": "short-4",
+        "httpStatus": 200,
+        "headerMs": 10660.415769999992,
+        "firstDeltaMs": 10709.636740999995,
+        "firstTextMs": 10709.636740999995,
+        "lastDeltaMs": 13656.450688000012,
+        "elapsedMs": 13661.829312000016,
+        "stopReason": "stop",
+        "input": 223,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 331,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 112.32470252727431,
+        "estimatedCost": 0.0017686000000000002,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "cold",
+        "cohort": "repo-4",
+        "httpStatus": 200,
+        "headerMs": 5083.691575999983,
+        "firstDeltaMs": 5285.601758000004,
+        "firstTextMs": 5285.601758000004,
+        "lastDeltaMs": 9825.642664999992,
+        "elapsedMs": 9846.69529599999,
+        "stopReason": "stop",
+        "input": 10262,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 327,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 72.02578274037585,
+        "estimatedCost": 0.0158056,
+        "currency": "USD-equivalent"
+      },
+      {
+        "name": "opencode-go",
+        "phase": "warm",
+        "cohort": "repo-4",
+        "httpStatus": 200,
+        "headerMs": 9889.786049999995,
+        "firstDeltaMs": 10031.625801999995,
+        "firstTextMs": 10031.625801999995,
+        "lastDeltaMs": 14756.062834000011,
+        "elapsedMs": 14770.803453,
+        "stopReason": "stop",
+        "input": 10266,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 366,
+        "reasoning": 0,
+        "decodeTokensPerSecond": 77.46954769869367,
+        "estimatedCost": 0.0159828,
+        "currency": "USD-equivalent"
+      }
+    ]
+  },
+  "agentic": {
+    "settings": {
+      "harness": "Pi Agent Core 1.7.0",
+      "reasoning_effort": "low",
+      "temperature": 0.2,
+      "max_output_tokens_per_call": 8192,
+      "max_model_calls_per_prompt": 12,
+      "concurrency_per_provider": 1,
+      "coding_tools": [
+        "list",
+        "read",
+        "write",
+        "edit",
+        "bash"
+      ],
+      "bash_network_isolated": true,
+      "browser": "Chromium",
+      "system_prompt": "You are a coding agent implementing a website in the current workspace. Use the tools to make and check the requested changes.\nBuild a static prototype that can be served from the root index.html, using local HTML, CSS and JavaScript. No backend, dependency installs, remote assets or external services.\nKeep all work inside the workspace. Use relative paths with the file tools. A network-isolated bash tool can inspect or run local checks.\nKeep the final message brief. Continue working on the same files when asked for follow-up changes."
+    },
+    "prompts": [
+      "Make me a small website for a neighborhood pottery studio called Soft Clay. I want it to feel warm and a little handmade. People should be able to see the workshops and figure out how to book.",
+      "This is getting there. Make it easier to find a class. I'd like to switch between beginner and all-level workshops, and I'd like the booking to happen on the page.",
+      "Most people will open this on their phone. Make the mobile version feel intentional, and make the booking form work properly with a confirmation.",
+      "Add a way to see and cancel your bookings after refreshing. Keep the rest of the site working."
+    ],
+    "turns": [
+      {
+        "provider": "hetzner",
+        "prompt": 1,
+        "wallMs": 32990,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 581,
+            "cacheRead": 0,
+            "output": 5,
+            "reasoning": 0,
+            "estimated": 0.00044479000000000003,
+            "stopReason": "toolUse",
+            "durationMs": 441,
+            "httpStatus": 200,
+            "headerMs": 413,
+            "billing": null
+          },
+          {
+            "input": 18,
+            "cacheRead": 576,
+            "output": 4213,
+            "reasoning": 0,
+            "estimated": 0.012633066,
+            "stopReason": "toolUse",
+            "durationMs": 30196,
+            "httpStatus": 200,
+            "headerMs": 328,
+            "billing": null
+          },
+          {
+            "input": 45,
+            "cacheRead": 4800,
+            "output": 34,
+            "reasoning": 0,
+            "estimated": 0.0010270799999999999,
+            "stopReason": "toolUse",
+            "durationMs": 679,
+            "httpStatus": 200,
+            "headerMs": 443,
+            "billing": null
+          },
+          {
+            "input": 21,
+            "cacheRead": 4864,
+            "output": 181,
+            "reasoning": 0,
+            "estimated": 0.0014578139999999998,
+            "stopReason": "stop",
+            "durationMs": 1522,
+            "httpStatus": 200,
+            "headerMs": 241,
+            "billing": null
+          }
+        ],
+        "tools": [
+          {
+            "name": "list",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 0
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 144
+          }
+        ]
+      },
+      {
+        "provider": "hetzner",
+        "prompt": 2,
+        "wallMs": 39319,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 49,
+            "cacheRead": 5056,
+            "output": 133,
+            "reasoning": 121,
+            "estimated": 0.001371686,
+            "stopReason": "toolUse",
+            "durationMs": 1178,
+            "httpStatus": 200,
+            "headerMs": 239,
+            "billing": null
+          },
+          {
+            "input": 1260,
+            "cacheRead": 5184,
+            "output": 1236,
+            "reasoning": 65,
+            "estimated": 0.005567544,
+            "stopReason": "toolUse",
+            "durationMs": 9128,
+            "httpStatus": 200,
+            "headerMs": 309,
+            "billing": null
+          },
+          {
+            "input": 72,
+            "cacheRead": 7616,
+            "output": 1891,
+            "reasoning": 0,
+            "estimated": 0.007086126,
+            "stopReason": "toolUse",
+            "durationMs": 13983,
+            "httpStatus": 200,
+            "headerMs": 467,
+            "billing": null
+          },
+          {
+            "input": 51,
+            "cacheRead": 9536,
+            "output": 117,
+            "reasoning": 45,
+            "estimated": 0.002158926,
+            "stopReason": "toolUse",
+            "durationMs": 1284,
+            "httpStatus": 200,
+            "headerMs": 459,
+            "billing": null
+          },
+          {
+            "input": 48,
+            "cacheRead": 9664,
+            "output": 1513,
+            "reasoning": 0,
+            "estimated": 0.006326634,
+            "stopReason": "toolUse",
+            "durationMs": 11100,
+            "httpStatus": 200,
+            "headerMs": 274,
+            "billing": null
+          },
+          {
+            "input": 39,
+            "cacheRead": 11200,
+            "output": 34,
+            "reasoning": 0,
+            "estimated": 0.00221304,
+            "stopReason": "toolUse",
+            "durationMs": 776,
+            "httpStatus": 200,
+            "headerMs": 552,
+            "billing": null
+          },
+          {
+            "input": 15,
+            "cacheRead": 11264,
+            "output": 201,
+            "reasoning": 0,
+            "estimated": 0.002703174,
+            "stopReason": "stop",
+            "durationMs": 1768,
+            "httpStatus": 200,
+            "headerMs": 337,
+            "billing": null
+          }
+        ],
+        "tools": [
+          {
+            "name": "read",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 89
+          }
+        ]
+      },
+      {
+        "provider": "hetzner",
+        "prompt": 3,
+        "wallMs": 34686,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 53,
+            "cacheRead": 11456,
+            "output": 121,
+            "reasoning": 109,
+            "estimated": 0.0025294059999999997,
+            "stopReason": "toolUse",
+            "durationMs": 1200,
+            "httpStatus": 200,
+            "headerMs": 343,
+            "billing": null
+          },
+          {
+            "input": 2572,
+            "cacheRead": 11584,
+            "output": 671,
+            "reasoning": 139,
+            "estimated": 0.006050773999999999,
+            "stopReason": "toolUse",
+            "durationMs": 5261,
+            "httpStatus": 200,
+            "headerMs": 450,
+            "billing": null
+          },
+          {
+            "input": 51,
+            "cacheRead": 14784,
+            "output": 466,
+            "reasoning": 0,
+            "estimated": 0.004171584,
+            "stopReason": "toolUse",
+            "durationMs": 3880,
+            "httpStatus": 200,
+            "headerMs": 541,
+            "billing": null
+          },
+          {
+            "input": 13,
+            "cacheRead": 15296,
+            "output": 847,
+            "reasoning": 0,
+            "estimated": 0.005370265999999999,
+            "stopReason": "toolUse",
+            "durationMs": 6433,
+            "httpStatus": 200,
+            "headerMs": 356,
+            "billing": null
+          },
+          {
+            "input": 36,
+            "cacheRead": 16128,
+            "output": 1917,
+            "reasoning": 0,
+            "estimated": 0.008719938,
+            "stopReason": "toolUse",
+            "durationMs": 14474,
+            "httpStatus": 200,
+            "headerMs": 560,
+            "billing": null
+          },
+          {
+            "input": 47,
+            "cacheRead": 18048,
+            "output": 48,
+            "reasoning": 0,
+            "estimated": 0.003534268,
+            "stopReason": "toolUse",
+            "durationMs": 906,
+            "httpStatus": 200,
+            "headerMs": 568,
+            "billing": null
+          },
+          {
+            "input": 37,
+            "cacheRead": 18112,
+            "output": 281,
+            "reasoning": 14,
+            "estimated": 0.004230782,
+            "stopReason": "stop",
+            "durationMs": 2390,
+            "httpStatus": 200,
+            "headerMs": 354,
+            "billing": null
+          }
+        ],
+        "tools": [
+          {
+            "name": "read",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 127
+          }
+        ]
+      },
+      {
+        "provider": "hetzner",
+        "prompt": 4,
+        "wallMs": 20795,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 84,
+            "cacheRead": 18368,
+            "output": 41,
+            "reasoning": 29,
+            "estimated": 0.0036003779999999996,
+            "stopReason": "toolUse",
+            "durationMs": 650,
+            "httpStatus": 200,
+            "headerMs": 364,
+            "billing": null
+          },
+          {
+            "input": 1642,
+            "cacheRead": 18432,
+            "output": 144,
+            "reasoning": 0,
+            "estimated": 0.005071112,
+            "stopReason": "toolUse",
+            "durationMs": 1470,
+            "httpStatus": 200,
+            "headerMs": 432,
+            "billing": null
+          },
+          {
+            "input": 66,
+            "cacheRead": 20160,
+            "output": 116,
+            "reasoning": 0,
+            "estimated": 0.00414312,
+            "stopReason": "toolUse",
+            "durationMs": 1201,
+            "httpStatus": 200,
+            "headerMs": 374,
+            "billing": null
+          },
+          {
+            "input": 62,
+            "cacheRead": 20288,
+            "output": 359,
+            "reasoning": 0,
+            "estimated": 0.004885678,
+            "stopReason": "toolUse",
+            "durationMs": 2975,
+            "httpStatus": 200,
+            "headerMs": 374,
+            "billing": null
+          },
+          {
+            "input": 45,
+            "cacheRead": 20672,
+            "output": 1038,
+            "reasoning": 38,
+            "estimated": 0.006961152,
+            "stopReason": "toolUse",
+            "durationMs": 7914,
+            "httpStatus": 200,
+            "headerMs": 372,
+            "billing": null
+          },
+          {
+            "input": 67,
+            "cacheRead": 21696,
+            "output": 184,
+            "reasoning": 0,
+            "estimated": 0.004631516,
+            "stopReason": "toolUse",
+            "durationMs": 1957,
+            "httpStatus": 200,
+            "headerMs": 631,
+            "billing": null
+          },
+          {
+            "input": 67,
+            "cacheRead": 21888,
+            "output": 34,
+            "reasoning": 0,
+            "estimated": 0.004221728,
+            "stopReason": "toolUse",
+            "durationMs": 609,
+            "httpStatus": 200,
+            "headerMs": 376,
+            "billing": null
+          },
+          {
+            "input": 53,
+            "cacheRead": 21952,
+            "output": 15,
+            "reasoning": 0,
+            "estimated": 0.0041668420000000005,
+            "stopReason": "toolUse",
+            "durationMs": 465,
+            "httpStatus": 200,
+            "headerMs": 370,
+            "billing": null
+          },
+          {
+            "input": 18,
+            "cacheRead": 22016,
+            "output": 46,
+            "reasoning": 0,
+            "estimated": 0.0042449160000000005,
+            "stopReason": "toolUse",
+            "durationMs": 694,
+            "httpStatus": 200,
+            "headerMs": 372,
+            "billing": null
+          },
+          {
+            "input": 72,
+            "cacheRead": 22016,
+            "output": 68,
+            "reasoning": 34,
+            "estimated": 0.0043502160000000005,
+            "stopReason": "toolUse",
+            "durationMs": 857,
+            "httpStatus": 200,
+            "headerMs": 376,
+            "billing": null
+          },
+          {
+            "input": 18,
+            "cacheRead": 22144,
+            "output": 196,
+            "reasoning": 0,
+            "estimated": 0.0047142239999999995,
+            "stopReason": "stop",
+            "durationMs": 1793,
+            "httpStatus": 200,
+            "headerMs": 376,
+            "billing": null
+          }
+        ],
+        "tools": [
+          {
+            "name": "read",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": true,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 12
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 179
+          }
+        ]
+      },
+      {
+        "provider": "opencode-go",
+        "prompt": 1,
+        "wallMs": 58855,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 581,
+            "cacheRead": 0,
+            "output": 5000,
+            "reasoning": 30,
+            "estimated": 0.0228134,
+            "stopReason": "toolUse",
+            "durationMs": 55442,
+            "httpStatus": 200,
+            "headerMs": 8995,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.01368804
+            }
+          },
+          {
+            "input": 114,
+            "cacheRead": 5504,
+            "output": 68,
+            "reasoning": 0,
+            "estimated": 0.0018898399999999998,
+            "stopReason": "toolUse",
+            "durationMs": 1165,
+            "httpStatus": 200,
+            "headerMs": 576,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.0011339
+            }
+          },
+          {
+            "input": 128,
+            "cacheRead": 5568,
+            "output": 146,
+            "reasoning": 0,
+            "estimated": 0.0022692800000000003,
+            "stopReason": "stop",
+            "durationMs": 2154,
+            "httpStatus": 200,
+            "headerMs": 564,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00136157
+            }
+          }
+        ],
+        "tools": [
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 0
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 88
+          }
+        ]
+      },
+      {
+        "provider": "opencode-go",
+        "prompt": 2,
+        "wallMs": 41624,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 121,
+            "cacheRead": 5760,
+            "output": 1510,
+            "reasoning": 245,
+            "estimated": 0.008311,
+            "stopReason": "toolUse",
+            "durationMs": 14977,
+            "httpStatus": 200,
+            "headerMs": 524,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.0049866
+            }
+          },
+          {
+            "input": 109,
+            "cacheRead": 7296,
+            "output": 976,
+            "reasoning": 0,
+            "estimated": 0.006343960000000001,
+            "stopReason": "toolUse",
+            "durationMs": 8852,
+            "httpStatus": 200,
+            "headerMs": 791,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00380638
+            }
+          },
+          {
+            "input": 133,
+            "cacheRead": 8256,
+            "output": 1604,
+            "reasoning": 0,
+            "estimated": 0.00939036,
+            "stopReason": "toolUse",
+            "durationMs": 13385,
+            "httpStatus": 200,
+            "headerMs": 659,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00563422
+            }
+          },
+          {
+            "input": 87,
+            "cacheRead": 9920,
+            "output": 118,
+            "reasoning": 0,
+            "estimated": 0.0032202000000000008,
+            "stopReason": "toolUse",
+            "durationMs": 1489,
+            "httpStatus": 200,
+            "headerMs": 654,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00193212
+            }
+          },
+          {
+            "input": 85,
+            "cacheRead": 10048,
+            "output": 158,
+            "reasoning": 6,
+            "estimated": 0.00342668,
+            "stopReason": "stop",
+            "durationMs": 2830,
+            "httpStatus": 200,
+            "headerMs": 542,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00205601
+            }
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 9
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "write",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 74
+          }
+        ]
+      },
+      {
+        "provider": "opencode-go",
+        "prompt": 3,
+        "wallMs": 34470,
+        "cap": null,
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 144,
+            "cacheRead": 10176,
+            "output": 1054,
+            "reasoning": 155,
+            "estimated": 0.007484960000000001,
+            "stopReason": "toolUse",
+            "durationMs": 11778,
+            "httpStatus": 200,
+            "headerMs": 536,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00449098
+            }
+          },
+          {
+            "input": 118,
+            "cacheRead": 11264,
+            "output": 679,
+            "reasoning": 24,
+            "estimated": 0.0060814400000000005,
+            "stopReason": "toolUse",
+            "durationMs": 5593,
+            "httpStatus": 200,
+            "headerMs": 701,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00364886
+            }
+          },
+          {
+            "input": 107,
+            "cacheRead": 11968,
+            "output": 195,
+            "reasoning": 0,
+            "estimated": 0.004119480000000001,
+            "stopReason": "toolUse",
+            "durationMs": 1958,
+            "httpStatus": 200,
+            "headerMs": 612,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00247169
+            }
+          },
+          {
+            "input": 118,
+            "cacheRead": 12160,
+            "output": 850,
+            "reasoning": 0,
+            "estimated": 0.0070668,
+            "stopReason": "toolUse",
+            "durationMs": 7615,
+            "httpStatus": 200,
+            "headerMs": 619,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00424008
+            }
+          },
+          {
+            "input": 80,
+            "cacheRead": 13056,
+            "output": 122,
+            "reasoning": 31,
+            "estimated": 0.00404336,
+            "stopReason": "toolUse",
+            "durationMs": 1858,
+            "httpStatus": 200,
+            "headerMs": 562,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00242602
+            }
+          },
+          {
+            "input": 82,
+            "cacheRead": 13184,
+            "output": 117,
+            "reasoning": 78,
+            "estimated": 0.004057440000000001,
+            "stopReason": "toolUse",
+            "durationMs": 2160,
+            "httpStatus": 200,
+            "headerMs": 622,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00243446
+            }
+          },
+          {
+            "input": 125,
+            "cacheRead": 13312,
+            "output": 192,
+            "reasoning": 0,
+            "estimated": 0.00448092,
+            "stopReason": "stop",
+            "durationMs": 3407,
+            "httpStatus": 200,
+            "headerMs": 692,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00268855
+            }
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 9
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 78
+          }
+        ]
+      },
+      {
+        "provider": "opencode-go",
+        "prompt": 4,
+        "wallMs": 35598,
+        "cap": "model calls",
+        "files": [
+          "index.html",
+          "script.js",
+          "styles.css"
+        ],
+        "calls": [
+          {
+            "input": 147,
+            "cacheRead": 13504,
+            "output": 594,
+            "reasoning": 122,
+            "estimated": 0.0063304400000000005,
+            "stopReason": "toolUse",
+            "durationMs": 5997,
+            "httpStatus": 200,
+            "headerMs": 557,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00379826
+            }
+          },
+          {
+            "input": 131,
+            "cacheRead": 14144,
+            "output": 48,
+            "reasoning": 0,
+            "estimated": 0.00407204,
+            "stopReason": "toolUse",
+            "durationMs": 838,
+            "httpStatus": 200,
+            "headerMs": 543,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00244322
+            }
+          },
+          {
+            "input": 327,
+            "cacheRead": 14208,
+            "output": 34,
+            "reasoning": 0,
+            "estimated": 0.004301480000000001,
+            "stopReason": "toolUse",
+            "durationMs": 1214,
+            "httpStatus": 200,
+            "headerMs": 750,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00258089
+            }
+          },
+          {
+            "input": 296,
+            "cacheRead": 14464,
+            "output": 239,
+            "reasoning": 0,
+            "estimated": 0.00522664,
+            "stopReason": "toolUse",
+            "durationMs": 2346,
+            "httpStatus": 200,
+            "headerMs": 691,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00313598
+            }
+          },
+          {
+            "input": 101,
+            "cacheRead": 14912,
+            "output": 353,
+            "reasoning": 0,
+            "estimated": 0.0055717200000000005,
+            "stopReason": "toolUse",
+            "durationMs": 3454,
+            "httpStatus": 200,
+            "headerMs": 509,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00334303
+            }
+          },
+          {
+            "input": 78,
+            "cacheRead": 15296,
+            "output": 289,
+            "reasoning": 31,
+            "estimated": 0.0053577600000000005,
+            "stopReason": "toolUse",
+            "durationMs": 3418,
+            "httpStatus": 200,
+            "headerMs": 893,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00321466
+            }
+          },
+          {
+            "input": 119,
+            "cacheRead": 15552,
+            "output": 183,
+            "reasoning": 0,
+            "estimated": 0.005015319999999999,
+            "stopReason": "toolUse",
+            "durationMs": 2245,
+            "httpStatus": 200,
+            "headerMs": 696,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00300919
+            }
+          },
+          {
+            "input": 118,
+            "cacheRead": 15744,
+            "output": 610,
+            "reasoning": 0,
+            "estimated": 0.00694264,
+            "stopReason": "toolUse",
+            "durationMs": 4749,
+            "httpStatus": 200,
+            "headerMs": 524,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00416558
+            }
+          },
+          {
+            "input": 104,
+            "cacheRead": 16384,
+            "output": 26,
+            "reasoning": 0,
+            "estimated": 0.00451984,
+            "stopReason": "toolUse",
+            "durationMs": 695,
+            "httpStatus": 200,
+            "headerMs": 503,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.0027119
+            }
+          },
+          {
+            "input": 94,
+            "cacheRead": 16448,
+            "output": 21,
+            "reasoning": 0,
+            "estimated": 0.00450048,
+            "stopReason": "toolUse",
+            "durationMs": 807,
+            "httpStatus": 200,
+            "headerMs": 655,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00270029
+            }
+          },
+          {
+            "input": 226,
+            "cacheRead": 16448,
+            "output": 763,
+            "reasoning": 164,
+            "estimated": 0.00795008,
+            "stopReason": "toolUse",
+            "durationMs": 7068,
+            "httpStatus": 200,
+            "headerMs": 611,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00477005
+            }
+          },
+          {
+            "input": 101,
+            "cacheRead": 17344,
+            "output": 187,
+            "reasoning": 119,
+            "estimated": 0.00547364,
+            "stopReason": "toolUse",
+            "durationMs": 2677,
+            "httpStatus": 200,
+            "headerMs": 607,
+            "billing": {
+              "cash": 0,
+              "source": "go-plus",
+              "allowance": 0.00328418
+            }
+          }
+        ],
+        "tools": [
+          {
+            "name": "edit",
+            "error": true,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": true,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 12
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 24
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 3
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 1
+          },
+          {
+            "name": "edit",
+            "error": true,
+            "durationMs": 1
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 22
+          },
+          {
+            "name": "bash",
+            "error": false,
+            "durationMs": 11
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          },
+          {
+            "name": "edit",
+            "error": false,
+            "durationMs": 2
+          }
+        ]
+      }
+    ],
+    "browser_checks": [
+      {
+        "provider": "hetzner",
+        "turn": 1,
+        "landing": true,
+        "mobile": {
+          "width390": true
+        },
+        "booking": {
+          "onPage": true,
+          "validation": true,
+          "invalidEmailBlocked": true,
+          "confirmation": true
+        },
+        "page_error_count": 0
+      },
+      {
+        "provider": "hetzner",
+        "turn": 2,
+        "landing": true,
+        "mobile": {
+          "width390": true
+        },
+        "overlay": {
+          "visibleWithHiddenAttribute": true,
+          "remainedVisibleAfterClose": true,
+          "display": "flex"
+        },
+        "interceptsFilterClicks": true,
+        "page_error_count": 0
+      },
+      {
+        "provider": "hetzner",
+        "turn": 3,
+        "landing": true,
+        "mobile": {
+          "width390": true,
+          "width320": true
+        },
+        "overlay": {
+          "visibleWithHiddenAttribute": true,
+          "remainedVisibleAfterClose": true,
+          "display": "flex"
+        },
+        "interceptsFilterClicks": true,
+        "page_error_count": 0
+      },
+      {
+        "provider": "hetzner",
+        "turn": 4,
+        "landing": true,
+        "mobile": {
+          "width390": true,
+          "width320": true
+        },
+        "overlay": {
+          "visibleWithHiddenAttribute": true,
+          "remainedVisibleAfterClose": true,
+          "display": "flex"
+        },
+        "interceptsFilterClicks": true,
+        "page_error_count": 0
+      },
+      {
+        "provider": "opencode-go",
+        "turn": 1,
+        "landing": true,
+        "mobile": {
+          "width390": false
+        },
+        "booking": {
+          "onPage": true,
+          "validation": true,
+          "invalidEmailBlocked": true,
+          "confirmation": true
+        },
+        "page_error_count": 0
+      },
+      {
+        "provider": "opencode-go",
+        "turn": 2,
+        "landing": true,
+        "mobile": {
+          "width390": true
+        },
+        "filters_pass": true,
+        "booking": {
+          "onPage": true,
+          "validation": true,
+          "invalidEmailBlocked": true,
+          "confirmation": true
+        },
+        "page_error_count": 0
+      },
+      {
+        "provider": "opencode-go",
+        "turn": 3,
+        "landing": true,
+        "mobile": {
+          "width390": true,
+          "width320": true
+        },
+        "filters_pass": true,
+        "booking": {
+          "onPage": true,
+          "validation": true,
+          "invalidEmailBlocked": true,
+          "confirmation": true
+        },
+        "page_error_count": 0
+      },
+      {
+        "provider": "opencode-go",
+        "turn": 4,
+        "landing": true,
+        "mobile": {
+          "width390": true,
+          "width320": true
+        },
+        "filters_pass": true,
+        "booking": {
+          "onPage": true,
+          "validation": true,
+          "invalidEmailBlocked": true,
+          "confirmation": true
+        },
+        "persistence": {
+          "persisted": true,
+          "cancelled": true
+        },
+        "page_error_count": 0
+      }
+    ]
+  }
+}
