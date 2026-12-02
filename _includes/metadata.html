@@ -71,6 +71,43 @@
     {%- endif %}
 {%- endif %}
 
+{% if page.url == "/" %}
+  {% assign homepage = "/" | absolute_url %}
+  {% assign person_id = homepage | append: "#person" %}
+  {% assign portrait_url = "/assets/img/portrait.webp" | absolute_url %}
+  {% capture scholar_profile %}https://scholar.google.com/citations?user={{ site.scholar_userid }}{% endcapture %}
+  {% capture orcid_profile %}https://orcid.org/{{ site.orcid_id }}{% endcapture %}
+  {% capture linkedin_profile %}https://www.linkedin.com/in/{{ site.linkedin_username }}/{% endcapture %}
+  {% capture github_profile %}https://github.com/{{ site.github_username }}{% endcapture %}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "url": {{ homepage | jsonify }},
+      "mainEntity": {
+        "@type": "Person",
+        "@id": {{ person_id | jsonify }},
+        "name": {{ site.title | jsonify }},
+        "alternateName": {{ site.github_username | jsonify }},
+        "description": {{ site.description | jsonify }},
+        "url": {{ homepage | jsonify }},
+        "image": {{ portrait_url | jsonify }},
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Singularity",
+          "url": "https://launchsingularity.com/"
+        },
+        "sameAs": [
+          {{ scholar_profile | jsonify }},
+          {{ orcid_profile | jsonify }},
+          {{ linkedin_profile | jsonify }},
+          {{ github_profile | jsonify }}
+        ]
+      }
+    }
+  </script>
+{% endif %}
+
 {%- if site.serve_schema_org %}
 
     <!-- Schema.org -->
