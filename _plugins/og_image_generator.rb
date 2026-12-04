@@ -11,6 +11,10 @@ module Tornikeo
 
     def generate(site)
       site.posts.docs.each do |post|
+        if post.data["share_card"]
+          post.data["og_image"] = absolute_url(site, post.data["share_card"])
+          next
+        end
         image_path = "#{IMAGE_DIRECTORY}/#{post.data.fetch("slug")}.png"
         post.data["og_image"] = absolute_url(site, image_path)
         post.data["og_image_alt"] = "A preview of #{post.data.fetch("title", "this article")}"
@@ -79,6 +83,7 @@ module Tornikeo
       FileUtils.mkdir_p(output_directory)
 
       site.posts.docs.each do |post|
+        next if post.data["share_card"]
         render(post, File.join(output_directory, "#{post.data.fetch("slug")}.png"))
       end
     end

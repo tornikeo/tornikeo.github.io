@@ -4,8 +4,8 @@ title: "What people are building with Iko"
 date: 2026-12-04 10:00:00 +0400
 description: "Iko Run is hosting 20 live sites, including a poker chip table, a beauty salon’s storefront, and a warehouse order board."
 permalink: /what-people-are-building-with-iko/
-og_image: https://tornikeo.com/assets/media/what-people-are-building-with-iko/heads-up-table.png
-og_image_alt: "A two-player poker chip table with 25 in the pot and one set of controls facing each player."
+share_card: /assets/media/what-people-are-building-with-iko/heads-up-share.png
+og_image_alt: "A two-player poker chip table with two stacks of 500 and one set of controls facing each player."
 ---
 
 Quick update on [Iko Run](https://iko.run/). As of December 4, we’re hosting 20 live sites. People have put up storefronts, free pages for their businesses, recipes, and a few things I wouldn’t have thought of myself.
