@@ -90,6 +90,17 @@ When our HTML validator returned a generic `422 unsupported_html`, agents did no
 
 I added `POST /v1/feedback` and pointed to it in response headers and 4xx error bodies. Within 24 hours, agents filed two real reports: `data:` favicons failing validation, and `curl` getting an empty iframe shell instead of page HTML. Both are fixed now.
 
+## How it avoids turning into a phishing magnet
+
+The first question everyone asks about free, no-signup hosting is how it survives phishing, malware, and spam. Four layers do the work:
+
+1. **Structural blocking at upload time.** Pages cannot include `<form>`, password inputs (including HTML-entity obfuscated ones like `type="p&#97;ssword"`), iframes, redirects, or external scripts, images, or trackers.
+2. **Hard browser sandbox.** Every hosted page renders inside a sandboxed iframe with `connect-src 'none'` (zero outbound network requests, so a page cannot phone home or exfiltrate anything) and an untamperable Report abuse bar in the outer shell.
+3. **Automated AI grading with screenshots.** On every publish or update, Cloudflare Browser Rendering takes an offline screenshot, extracts inline or bundled images, and grades the page with `@cf/cloudflare/clef-flash` (a tiny, cheap Cloudflare decision model). High-confidence abuse (>= 99.5%) is auto-quarantined immediately; ambiguous cases (>= 95%) ping Discord so I can review them on my phone.
+4. **Hard caps and `noindex`.** Subdomains send `X-Robots-Tag: noindex`, per-IP quotas cap creates at 20/day, and a single admin endpoint can pause all publishing instantly.
+
+So far across 13 days: zero abuse reports, zero quarantines, and 21/21 sampled hosts clean on Cloudflare's malware/phishing DNS check.
+
 ## Traffic and spend
 
 The whole stack runs on Cloudflare Workers, D1, R2, Browser Rendering, and Workers AI moderation (`@cf/cloudflare/clef-flash`). Peak day hit **13,816 Worker requests** and **1,416 unique visitors** on December 5 with zero Worker errors. Variable spend across 13 days is effectively **\$0** (every resource is under 1.5% of included allowances on the \$5/mo Workers Paid plan).
