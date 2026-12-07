@@ -8,8 +8,9 @@ permalink: /work-gym-is-all-you-need/
 
 {% assign assets = "/assets/media/work-gym-is-all-you-need/" %}
 
-> "All truly great thoughts are conceived while walking."
-> Friedrich Nietzsche, [Twilight of the Idols](https://en.wikiquote.org/wiki/Twilight_of_the_Idols) (1889)
+> All truly great thoughts are conceived while walking.
+
+*Friedrich Nietzsche, [Twilight of the Idols](https://en.wikiquote.org/wiki/Twilight_of_the_Idols) (1889)*
 
 All of my best ideas lately come when I'm working from the gym.
 
