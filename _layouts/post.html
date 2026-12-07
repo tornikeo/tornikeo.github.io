@@ -21,6 +21,25 @@ layout: default
     {{ content }}
   </div>
 
+  {%- unless page.follow_footer == false -%}
+  <footer class="border-t border-border pt-6 text-sm text-muted-foreground" aria-label="Follow">
+    <p class="mb-3">Follow me for more notes on AI, startups, and what I'm building:</p>
+    <nav class="flex flex-wrap gap-2" aria-label="Social links">
+      {%- if site.twitter_username -%}
+      <a class="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground" href="https://x.com/{{ site.twitter_username }}" rel="me">X</a>
+      {%- endif -%}
+      <a class="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground" href="https://www.threads.com/@realtornikeo" rel="me">Threads</a>
+      {%- if site.linkedin_username -%}
+      <a class="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground" href="https://www.linkedin.com/in/{{ site.linkedin_username }}/" rel="me">LinkedIn</a>
+      {%- endif -%}
+      {%- if site.github_username -%}
+      <a class="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground" href="https://github.com/{{ site.github_username }}" rel="me">GitHub</a>
+      {%- endif -%}
+      <a class="inline-flex items-center rounded-md border border-border px-3 py-1.5 text-foreground no-underline transition-colors hover:bg-accent hover:text-accent-foreground" href="{{ '/feed.xml' | relative_url }}">RSS</a>
+    </nav>
+  </footer>
+  {%- endunless -%}
+
   {%- if site.disqus_shortname and page.comments -%}
     <div id="disqus_thread"></div>
     <script type="text/javascript">
