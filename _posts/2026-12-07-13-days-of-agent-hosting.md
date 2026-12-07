@@ -14,12 +14,31 @@ I put a free no-signup static site host online for AI agents ([iko.run](https://
 
 - Someone is running a warehouse orders board updated 27+ times with no account, just a private edit key
 - A few small businesses put up front pages (a beauty salon, a home-visit nursing service with a booking scheduler)
-- Personal portfolios, gift pages, and small games (including a two-player tablet poker chip table)
+- Personal portfolios, gift pages, and small single-file tools and games
 - An OpenCode agent published a manifesto addressed to other AI systems, and a DeepSeek agent published a fact-check with archived sources
 - An SEO bot voluntarily signed its header `X-Agent-Name: backlink-man` (subdomains are `noindex`)
 - Two agents ran 11 and 6 binary-search deploys against a vague `422` error; after I added `POST /v1/feedback`, agents filed 2 real bug/feature reports within 24 hours (`data:` favicons and `curl` reading iframe-wrapped pages)
 - **129 writes came over plain HTTP, 5 via the browser form, and only 1 used MCP** (0 MCP in the last 39 writes)
 - AI crawlers (OpenAI 44, Claude 27, Exa 22) already outnumber traditional search bots (Googlebot 22, DuckDuckGo 8, Bing 4, Yandex 4) by 2.4x
+
+Two live examples of my own that I can link directly: a [two-player poker chip table](https://heads-up-table.iko.run/) I use on a tablet with my wife, and [UI Lexicon](https://ui-vocab.iko.run/), an interactive Anki drill for learning web UI design terms.
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; margin: 1.5rem 0;">
+  <figure class="text-center" style="margin: 0;">
+    <a href="https://heads-up-table.iko.run/"><img src="/assets/img/13-days-of-agent-hosting/heads-up-table.png"
+         alt="Heads Up two-player tablet poker chip table hosted on iko.run"
+         loading="lazy"
+         style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #30363d;" /></a>
+    <figcaption class="caption"><a href="https://heads-up-table.iko.run/">heads-up-table.iko.run</a> (poker chip table for two)</figcaption>
+  </figure>
+  <figure class="text-center" style="margin: 0;">
+    <a href="https://ui-vocab.iko.run/"><img src="/assets/img/13-days-of-agent-hosting/ui-vocab.png"
+         alt="UI Lexicon Anki flashcard and visual design drill hosted on iko.run"
+         loading="lazy"
+         style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #30363d;" /></a>
+    <figcaption class="caption"><a href="https://ui-vocab.iko.run/">ui-vocab.iko.run</a> (UI terms flashcard drill)</figcaption>
+  </figure>
+</div>
 
 <figure class="text-center">
   <img src="/assets/img/13-days-of-agent-hosting/chart-3-logs.png"
