@@ -1,5 +1,7 @@
 require "fileutils"
+require "json"
 require "open3"
+require "tempfile"
 
 module Tornikeo
   class OgImageGenerator < Jekyll::Generator
@@ -7,7 +9,7 @@ module Tornikeo
     priority :low
 
     IMAGE_DIRECTORY = "/assets/img/og".freeze
-    MAX_SNIPPET_LENGTH = 190
+    MAX_SNIPPET_LENGTH = 150
 
     def generate(site)
       site.posts.docs.each do |post|
@@ -15,7 +17,7 @@ module Tornikeo
           post.data["og_image"] = absolute_url(site, post.data["share_card"])
           next
         end
-        image_path = "#{IMAGE_DIRECTORY}/#{post.data.fetch("slug")}.png"
+        image_path = "#{IMAGE_DIRECTORY}/#{post.data.fetch("slug")}.png?v=2"
         post.data["og_image"] = absolute_url(site, image_path)
         post.data["og_image_alt"] = "A preview of #{post.data.fetch("title", "this article")}"
         post.data["og_description"] = excerpt_for(post)
@@ -32,7 +34,7 @@ module Tornikeo
 
     def excerpt_for(post)
       description = clean_text(post.data.fetch("description", ""))
-      return truncate(description) if description.length >= 80
+      return truncate(description) if description.length >= 40
 
       paragraphs = post.content
         .to_s
@@ -42,7 +44,7 @@ module Tornikeo
 
       paragraph = paragraphs
         .map { |candidate| clean_text(candidate) }
-        .find { |candidate| candidate.length >= 80 }
+        .find { |candidate| candidate.length >= 60 }
 
       fallback = description.empty? ? site_fallback(post) : description
       truncate(paragraph || fallback)
@@ -58,6 +60,8 @@ module Tornikeo
         .gsub(/!\[[^\]]*\]\([^)]*\)/, " ")
         .gsub(/\[([^\]]+)\]\([^)]*\)/, "\\1")
         .gsub(/<[^>]+>/, " ")
+        .gsub(/\{%.*?%\}/m, " ")
+        .gsub(/\{\{.*?\}\}/m, " ")
         .gsub(/^\s{0,3}\#{1,6}\s+/, "")
         .gsub(/^\s*(?:[-*+] |\d+[.)] )/, "")
         .gsub(/[*_`>#~]/, "")
@@ -75,55 +79,71 @@ module Tornikeo
   end
 
   class OgImageRenderer
-    WIDTH = 1200
-    HEIGHT = 630
+    IMAGE_EXTENSIONS = %w[.jpg .jpeg .png .webp].freeze
 
     def self.render_all(site)
       output_directory = File.join(site.dest, "assets", "img", "og")
       FileUtils.mkdir_p(output_directory)
 
-      site.posts.docs.each do |post|
+      items = site.posts.docs.each_with_object([]) do |post, acc|
         next if post.data["share_card"]
-        render(post, File.join(output_directory, "#{post.data.fetch("slug")}.png"))
+
+        hero_path = resolve_hero_image(site, post)
+        acc << {
+          slug: post.data.fetch("slug"),
+          title: post.data.fetch("title", "Untitled").to_s,
+          description: post.data.fetch("og_description", "").to_s,
+          date: post.date.strftime("%B %-d, %Y"),
+          hero_image: hero_path,
+          hero_landscape: hero_path ? landscape_image?(hero_path) : false,
+          output: File.join(output_directory, "#{post.data.fetch("slug")}.png"),
+        }
+      end
+
+      return if items.empty?
+
+      script_path = File.join(site.source, "ui", "scripts", "render-og-images.mjs")
+      Tempfile.create(["og-manifest", ".json"]) do |file|
+        file.write(JSON.pretty_generate(site_source: site.source, items: items))
+        file.flush
+
+        _stdout, stderr, status = Open3.capture3("node", script_path, file.path)
+        return if status.success?
+
+        raise Jekyll::Errors::FatalException, "Could not render OG images: #{stderr.strip}"
       end
     end
 
-    def self.render(post, output_path)
-      title = post.data.fetch("title", "Untitled").to_s
-      snippet = post.data.fetch("og_description", "").to_s
-      date = post.date.strftime("%B %-d, %Y")
-      title_size = title.length > 72 ? 47 : title.length > 48 ? 53 : 60
+    def self.resolve_hero_image(site, post)
+      explicit = post.data["og_photo"]
+      if explicit && !explicit.to_s.empty?
+        candidate = File.join(site.source, explicit.to_s.sub(%r{^/}, ""))
+        return candidate if File.file?(candidate)
+      end
 
-      command = [
-        "convert",
-        "-size", "#{WIDTH}x#{HEIGHT}", "xc:#f7f6f2",
-        "-fill", "#d9d8d3", "-stroke", "none", "-draw", "roundrectangle 72,58 1144,590 30,30",
-        "-fill", "#ffffff", "-draw", "roundrectangle 56,42 1128,574 30,30",
-        "-fill", "#3c5c4f", "-draw", "circle 96,92 108,92",
-        "-fill", "#171a24", "-font", "Arimo-Bold", "-pointsize", "22", "-draw", "text 124,101 'TORNIKEO.COM'",
-        "-fill", "#535665", "-font", "Arimo-Regular", "-pointsize", "19", "-draw", "text 997,100 'BLOG'",
-        "-fill", "#d9d8d3", "-draw", "rectangle 88,132 1096,134",
-        "(",
-          "-background", "none", "-fill", "#171a24", "-font", "Arimo-Bold",
-          "-pointsize", title_size.to_s, "-gravity", "northwest", "-size", "960x166",
-          "caption:#{title}",
-        ")",
-        "-geometry", "+96+164", "-composite",
-        "(",
-          "-background", "none", "-fill", "#535665", "-font", "Arimo-Regular",
-          "-pointsize", "27", "-gravity", "northwest", "-size", "960x118",
-          "caption:#{snippet}",
-        ")",
-        "-geometry", "+96+344", "-composite",
-        "-fill", "#535665", "-font", "Arimo-Regular", "-pointsize", "20", "-draw", "text 96,526 '#{date}'",
-        "-fill", "#171a24", "-font", "Arimo-Bold", "-pointsize", "20", "-draw", "text 858,526 'READ THE ARTICLE  →'",
-        "-strip", output_path
-      ]
+      html = post.output.to_s
+      html.scan(/<img[^>]+src=["']([^"']+)["']/i).each do |match|
+        src = match.first.to_s
+        next if src.start_with?("http://", "https://", "data:")
+        next if src.include?("/assets/img/og/")
 
-      _stdout, stderr, status = Open3.capture3(*command)
-      return if status.success?
+        rel = src.sub(%r{^/}, "").split("?").first
+        ext = File.extname(rel).downcase
+        next unless IMAGE_EXTENSIONS.include?(ext)
 
-      raise Jekyll::Errors::FatalException, "Could not generate #{output_path}: #{stderr.strip}"
+        candidate = File.join(site.source, rel)
+        return candidate if File.file?(candidate)
+      end
+
+      nil
+    end
+
+    def self.landscape_image?(path)
+      stdout, _stderr, status = Open3.capture3("identify", "-format", "%w %h", path)
+      return false unless status.success?
+
+      w, h = stdout.strip.split.map(&:to_i)
+      w > 0 && h > 0 && w >= (h * 1.15)
     end
   end
 end
